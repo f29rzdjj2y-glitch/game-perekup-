@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101722">
+<title>Перекуп — автомобильный бизнес</title>
+<style>
+:root{--bg:#0b111a;--panel:#151f2d;--panel2:#1b2737;--line:#2b3a4d;--muted:#9baabd;--text:#eef4fb;--blue:#2878e8;--green:#32c783;--red:#f06b6b;--gold:#f2bd55}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b111a,#101a29);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:700}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#263548;border:1px solid #3a4d65}.danger{background:#8c343d}.green{background:#16784e}
+header{position:sticky;top:0;z-index:5;background:#0d1521ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:20px;font-weight:900;letter-spacing:1px}.brand span{color:#55a0ff}.stats{display:flex;gap:22px;flex-wrap:wrap}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:17px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;max-width:1500px;margin:auto;padding:18px}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;height:max-content;position:sticky;top:84px}
+.nav{display:grid;gap:7px}.nav button{text-align:left;background:transparent;color:#cbd6e3}.nav button.active{background:#205cb2;color:white}.aside-note{margin-top:20px;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}
+main{min-width:0}.hero{border:1px solid var(--line);border-radius:16px;min-height:145px;padding:22px;background:linear-gradient(90deg,#0d1725f5,#0d1725b8),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80') center 55%/cover;display:flex;align-items:end;margin-bottom:16px}
+.hero h1{margin:0;font-size:clamp(23px,4vw,36px)}.hero p{margin:5px 0 0;color:#d0d9e5}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}.toolbar select,.toolbar input{background:#172333;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:13px}
+.car{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.15s}.car:hover{transform:translateY(-2px);border-color:#4775a8}.car img{width:100%;height:145px;object-fit:cover;background:#263344;display:block}.car-body{padding:12px}.car h3{margin:0 0 4px;font-size:16px}.meta{color:var(--muted);font-size:12px}.price{font-size:19px;font-weight:850;margin:10px 0 3px}.tag{display:inline-block;font-size:11px;padding:3px 7px;border-radius:6px;background:#26394d;color:#b9d9ff;margin:6px 4px 0 0}.card-actions{display:flex;gap:7px}.card-actions button{flex:1;padding:8px;font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}.panel h2{margin:0 0 12px}.hidden{display:none!important}.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.car-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:16px}.car-detail img{width:100%;height:260px;object-fit:cover;border-radius:12px}.specs{display:grid;grid-template-columns:1fr 1fr;gap:9px}.spec{background:#101a27;border:1px solid var(--line);border-radius:9px;padding:9px}.spec small{display:block;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.muted{color:var(--muted)}.good{color:var(--green)}.bad{color:var(--red)}.gold{color:var(--gold)}
+.log{max-height:230px;overflow:auto;font-size:13px}.log div{padding:7px 0;border-bottom:1px solid #263344}
+.modal-back{position:fixed;inset:0;background:#000a;z-index:20;display:grid;place-items:center;padding:15px}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#172333;border:1px solid #40536b;border-radius:16px;padding:18px;box-shadow:0 20px 70px #0009}.modal h2{margin-top:0}.modal img{width:100%;height:190px;object-fit:cover;border-radius:10px}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.modal-actions button{flex:1}
+.notice{padding:10px 12px;border-radius:10px;background:#142b40;border:1px solid #245276;color:#cce7ff;margin:10px 0;font-size:13px}
+footer{text-align:center;color:#718197;padding:18px;font-size:12px}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.layout{display:block;padding:10px}aside{position:static;margin-bottom:12px}.nav{grid-template-columns:repeat(3,1fr)}.nav button{text-align:center;padding:9px 5px;font-size:12px}.aside-note{display:none}.car-detail{grid-template-columns:1fr}.car-detail img{height:190px}.grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px}.car img{height:112px}.car-body{padding:9px}.price{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">🚘 <span>ПЕРЕКУП</span> <small style="font-size:11px;color:#9baabd"> / автомобильный бизнес</small></div>
+ <div class="stats">
+  <div class="stat"><small>КАПИТАЛ</small><b id="money">450 000 ₽</b></div>
+  <div class="stat"><small>ПРИБЫЛЬ</small><b id="profit">0 ₽</b></div>
+  <div class="stat"><small>ДЕНЬ</small><b id="day">1</b></div>
+  <div class="stat"><small>ГАРАЖ</small><b id="garageCount">0 / 3</b></div>
+ </div>
+</header>
+<div class="layout">
+<aside>
+ <div class="nav">
+  <button class="active" data-page="market">🚗 Авторынок</button>
+  <button data-page="garage">🔑 Мои машины</button>
+  <button data-page="deals">🤝 Сделки</button>
+  <button data-page="stats">📊 Статистика</button>
+  <button data-page="help">📘 Как играть</button>
+ </div>
+ <div class="aside-note"><b class="gold">Твоя цель</b><p>Покупай автомобили ниже рыночной цены, проверяй их, устраняй недостатки и продавай с прибылью.</p><p>Начальный капитал: <b>450 000 ₽</b></p></div>
+</aside>
+<main>
+ <section class="hero"><div><h1 id="pageTitle">Авторынок</h1><p id="pageSub">Живой рынок подержанных автомобилей. Ищи выгодные предложения.</p></div></section>
+ <section id="marketPage">
+  <div class="row"><h2>Объявления</h2><span class="muted" id="marketCount"></span></div>
+  <div class="toolbar">
+   <select id="brandFilter"><option value="">Все марки</option></select>
+   <select id="typeFilter"><option value="">Все кузова</option><option>Седан</option><option>Хэтчбек</option><option>Универсал</option><option>Кроссовер</option></select>
+   <select id="sortFilter"><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="mileage">По пробегу</option><option value="discount">Самые выгодные</option></select>
+   <input id="search" placeholder="Поиск модели…" aria-label="Поиск модели">
+   <button class="secondary" id="refreshBtn">↻ Новые объявления</button>
+  </div>
+  <div class="notice">💡 Совет: цена в объявлении не всегда равна реальной стоимости. Учитывай пробег, возраст, состояние и расходы на подготовку.</div>
+  <div class="grid" id="marketGrid"></div>
+ </section>
+ <section id="garagePage" class="hidden"><div class="row"><h2>Твой гараж</h2><span class="muted">Машины, которые ты купил</span></div><div class="grid" id="garageGrid"></div></section>
+ <section id="dealsPage" class="hidden"><h2>История сделок</h2><div class="panel log" id="dealLog"></div></section>
+ <section id="statsPage" class="hidden"><h2>Статистика бизнеса</h2><div class="grid" id="statsGrid"></div><div class="panel"><h3>Последние события</h3><div class="log" id="statsLog"></div></div></section>
+ <section id="helpPage" class="hidden">
+  <div class="panel"><h2>Как стать успешным перекупом</h2><p><b>1. Ищи дешёвые объявления.</b> В рынке есть обычные предложения и срочные продажи. Самые дешёвые варианты могут иметь скрытые расходы.</p><p><b>2. Покупай и проверяй.</b> После покупки открой машину в гараже. Диагностика стоит 3 000 ₽ и показывает состояние.</p><p><b>3. Ремонтируй.</b> Ремонт устраняет часть проблем и повышает привлекательность машины. Стоимость зависит от состояния.</p><p><b>4. Продавай.</b> Установи цену. Слишком высокая цена снижает шанс продажи. Можно продать сразу по предложению выкупа или выставить на рынок и перейти к следующему дню.</p><p><b>5. Считай расходы.</b> За хранение каждой машины списывается 1 500 ₽ в день. Не замораживай капитал в гараже.</p><div class="notice">Это игровая экономическая модель: цены и вероятности приблизительные, а не актуальные предложения или оценка конкретных автомобилей.</div><button id="backMarket">Перейти на авторынок</button></div>
+ </section>
+ <div class="panel" style="margin-top:14px"><div class="row"><b>📈 Состояние рынка</b><span id="marketMood" class="good">Стабильный</span></div><div class="muted" id="marketInfo">Спрос и цены меняются каждый игровой день.</div></div>
+</main>
+</div>
+<footer>ПЕРЕКУП • Одиночная браузерная игра • Прогресс хранится в этом браузере</footer>
+<div id="modalRoot"></div>
+<script>
+const moneyFmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const photos=[
+'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1609521263047-f8f205293f24?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80',
+'https://images.unsplash.com/photo-1603584173870-7f23f13b9bc1?auto=format&fit=crop&w=900&q=80'
+];
+const models=[
+['LADA','Granta','2018','Седан',78000,490000,0],['LADA','Vesta','2019','Седан',105000,780000,1],
+['Hyundai','Solaris','2017','Седан',112000,790000,2],['Kia','Rio','2018','Седан',98000,850000,3],
+['Volkswagen','Polo','2016','Седан',145000,720000,4],['Renault','Logan','2017','Седан',121000,650000,5],
+['Skoda','Octavia','2015','Лифтбек',160000,1050000,6],['Toyota','Camry','2012','Седан',190000,1350000,7],
+['Ford','Focus','2015','Хэтчбек',135000,790000,8],['Nissan','Qashqai','2014','Кроссовер',170000,1200000,9],
+['BMW','3 серии','2013','Седан',180000,1450000,10],['Mercedes-Benz','C-класс','2012','Седан',195000,1550000,11]
+];
+let state={money:450000,profit:0,day:1,garage:[],deals:[],market:[],marketMood:0,nextId:1,stats:{bought:0,sold:0,repairs:0,diagnostics:0}};
+function save(){localStorage.setItem('perekupSave',JSON.stringify(state))}
+function load(){try{const s=JSON.parse(localStorage.getItem('perekupSave'));if(s&&typeof s.money==='number')state={...state,...s}}catch(e){}}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function makeCar(){
+ let m=models[rand(0,models.length-1)],age=2026-Number(m[2]),km=Math.max(15000,m[4]+rand(-35000,45000)),wear=rand(1,5),condition=['Отличное','Хорошее','Среднее','Требует внимания','Проблемное'][wear-1];
+ let fair=m[5]*Math.pow(.91,Math.max(0,age-3))*Math.pow(.985,Math.max(0,km-50000)/10000);
+ fair=Math.round(fair*(1+(state.marketMood*.025))*rand(94,106)/100/1000)*1000;
+ let urgent=Math.random()<.19,ask=Math.round(fair*(urgent?rand(78,90):rand(93,108))/100/1000)*1000;
+ let repair=wear===1?0:wear===2?rand(5000,18000):wear===3?rand(18000,45000):wear===4?rand(45000,90000):rand(90000,170000);
+ return {id:state.nextId++,brand:m[0],model:m[1],year:Number(m[2]),type:m[3],km,price:ask,fair,condition,wear,repair,photo:photos[m[6]],urgent,diagnosed:false,source:'market'};
+}
+function generateMarket(){state.market=Array.from({length:18},makeCar);save();render()}
+function addLog(text){state.deals.unshift({day:state.day,text});if(state.deals.length>80)state.deals.pop()}
+function carName(c){return c.brand+' '+c.model}
+function el(id){return document.getElementById(id)}
+function renderStats(){el('money').textContent=moneyFmt(state.money);el('profit').textContent=moneyFmt(state.profit);el('day').textContent=state.day;el('garageCount').textContent=state.garage.length+' / 3';el('marketMood').textContent=state.marketMood>1?'Спрос растёт':state.marketMood< -1?'Спрос снижается':'Стабильный';el('marketMood').className=state.marketMood>1?'good':state.marketMood< -1?'bad':'good';el('marketInfo').textContent='Индекс спроса: '+(state.marketMood>0?'+':'')+state.marketMood+'. Ежедневно цены и объявления обновляются.'}
+function card(c,owned=false){let discount=Math.round((c.fair-c.price)/c.fair*100);return `<article class="car"><img loading="lazy" src="${c.photo}" alt="${carName(c)}" onerror="this.style.opacity=.15"><div class="car-body"><h3>${carName(c)}</h3><div class="meta">${c.year} г. • ${c.km.toLocaleString('ru-RU')} км • ${c.type}</div><span class="tag">${c.condition}</span>${c.urgent?'<span class="tag gold">Срочно</span>':''}<div class="price">${moneyFmt(owned?c.buyPrice:c.price)}</div><div class="meta">Оценка рынка: ${moneyFmt(c.fair)}</div><div class="card-actions" style="margin-top:10px"><button class="secondary" onclick="showCar(${c.id},${owned})">Подробнее</button>${owned?`<button onclick="sellPrompt(${c.id})">Продать</button>`:`<button onclick="buyCar(${c.id})" ${state.money<c.price||state.garage.length>=3?'disabled':''}>Купить</button>`}</div></div></article>`}
+function renderMarket(){let list=[...state.market],brand=el('brandFilter').value,type=el('typeFilter').value,q=el('search').value.toLowerCase(),sort=el('sortFilter').value;list=list.filter(c=>(!brand||c.brand===brand)&&(!type||c.type===type)&&carName(c).toLowerCase().includes(q));if(sort==='cheap')list.sort((a,b)=>a.price-b.price);if(sort==='expensive')list.sort((a,b)=>b.price-a.price);if(sort==='mileage')list.sort((a,b)=>a.km-b.km);if(sort==='discount')list.sort((a,b)=>(b.fair-b.price)/b.fair-(a.fair-a.price)/a.fair);el('marketCount').textContent=list.length+' объявлений';el('marketGrid').innerHTML=list.length?list.map(c=>card(c)).join(''):'<div class="empty">Ничего не найдено. Измени фильтры.</div>'}
+function renderGarage(){el('garageGrid').innerHTML=state.garage.length?state.garage.map(c=>card(c,true)).join(''):'<div class="empty">Гараж пока пуст. Найди выгодное предложение на авторынке.</div>'}
+function renderLog(target){el(target).innerHTML=state.deals.length?state.deals.map(d=>`<div><span class="muted">День ${d.day}</span> — ${d.text}</div>`).join(''):'<div class="muted">Сделок пока нет.</div>'}
+function renderAll(){renderStats();renderMarket();renderGarage();renderLog('dealLog');renderLog('statsLog');el('statsGrid').innerHTML=[['Куплено',state.stats.bought],['Продано',state.stats.sold],['Ремонтов',state.stats.repairs],['Диагностик',state.stats.diagnostics],['Чистая прибыль',moneyFmt(state.profit)],['Автомобилей в гараже',state.garage.length]].map(x=>`<div class="panel"><div class="muted">${x[0]}</div><h2>${x[1]}</h2></div>`).join('')}
+function render(){renderAll();save()}
+function showPage(p){['market','garage','deals','stats','help'].forEach(x=>el(x+'Page').classList.toggle('hidden',x!==p));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let names={market:['Авторынок','Живой рынок подержанных автомобилей. Ищи выгодные предложения.'],garage:['Мои машины','Проверяй, готовь к продаже и освобождай капитал.'],deals:['История сделок','Все покупки, ремонты и продажи.'],stats:['Статистика','Смотри, как развивается твой бизнес.'],help:['Как играть','Короткий гид по автомобильному бизнесу.']};el('pageTitle').textContent=names[p][0];el('pageSub').textContent=names[p][1];if(p==='garage')renderGarage()}
+function modal(content){el('modalRoot').innerHTML=`<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal">${content}</div></div>`}
+function closeModal(){el('modalRoot').innerHTML=''}
+function showCar(id,owned){let c=(owned?state.garage:state.market).find(x=>x.id===id);if(!c)return;modal(`<div class="row"><h2>${carName(c)}</h2><button class="secondary" onclick="closeModal()">✕</button></div><img src="${c.photo}" alt="${carName(c)}"><p class="muted">${c.year} год • ${c.km.toLocaleString('ru-RU')} км • ${c.type}</p><div class="specs"><div class="spec"><small>Состояние</small><b>${c.condition}</b></div><div class="spec"><small>Пробег</small><b>${c.km.toLocaleString('ru-RU')} км</b></div><div class="spec"><small>Цена объявления</small><b>${moneyFmt(owned?c.buyPrice:c.price)}</b></div><div class="spec"><small>Оценка рынка</small><b>${moneyFmt(c.fair)}</b></div><div class="spec"><small>Предварительный ремонт</small><b>${moneyFmt(c.repair)}</b></div><div class="spec"><small>Диагностика</small><b>${c.diagnosed?'Пройдена':'Не пройдена'}</b></div></div><p class="muted">Оценка — игровая ориентировочная цена. Перед сделкой учитывай юридическую чистоту, историю обслуживания и возможные скрытые дефекты.</p><div class="modal-actions">${owned?`<button class="secondary" onclick="diagnose(${id})">Диагностика · 3 000 ₽</button><button class="secondary" onclick="repairCar(${id})">Ремонт</button><button onclick="sellPrompt(${id})">Продать</button>`:`<button onclick="buyCar(${id});closeModal()" ${state.money<c.price||state.garage.length>=3?'disabled':''}>Купить за ${moneyFmt(c.price)}</button>`}</div>`)}
+function buyCar(id){let i=state.market.findIndex(c=>c.id===id),c=state.market[i];if(!c)return;if(state.garage.length>=3)return alert('Гараж заполнен. Продай одну из машин.');if(state.money<c.price)return alert('Не хватает денег.');state.money-=c.price;c.buyPrice=c.price;c.boughtDay=state.day;state.garage.push(c);state.market.splice(i,1);state.stats.bought++;addLog('Куплен '+carName(c)+' за '+moneyFmt(c.price));render();if(!el('modalRoot').innerHTML)showPage('garage')}
+function diagnose(id){let c=state.garage.find(x=>x.id===id);if(!c)return;if(c.diagnosed)return alert('Диагностика уже проведена.');if(state.money<3000)return alert('Не хватает 3 000 ₽ на диагностику.');state.money-=3000;c.diagnosed=true;let reveal=c.wear>=4?'Обнаружены серьёзные технические замечания.':c.wear===3?'Есть износ расходников и отдельные замечания.':'Критичных проблем по игровой проверке нет.';addLog('Диагностика '+carName(c)+': '+reveal+' Расходы 3 000 ₽');render();showCar(id,true)}
+function repairCar(id){let c=state.garage.find(x=>x.id===id);if(!c)return;if(c.repair<=0)return alert('Ремонт не требуется.');if(state.money<c.repair)return alert('Не хватает денег на ремонт ('+moneyFmt(c.repair)+').');let cost=c.repair;state.money-=cost;c.repair=0;c.wear=Math.max(1,c.wear-2);c.condition=c.wear===1?'Отличное':c.wear===2?'Хорошее':'Среднее';c.fair=Math.round(c.fair*1.07/1000)*1000;state.stats.repairs++;addLog('Подготовка '+carName(c)+' к продаже: '+moneyFmt(cost));render();showCar(id,true)}
+function sellPrompt(id){let c=state.garage.find(x=>x.id===id);if(!c)return;let suggested=Math.round(c.fair*(c.wear>=4?.88:c.wear===3?.96:1.04)/1000)*1000;modal(`<h2>Продажа: ${carName(c)}</h2><p class="muted">Ориентир рынка: ${moneyFmt(c.fair)}. Цена выше рынка увеличит время продажи.</p><label>Цена продажи, ₽<input id="sellPrice" type="number" min="1" step="1000" value="${suggested}" style="display:block;width:100%;margin-top:6px;background:#0e1926;color:white;border:1px solid #40536b;border-radius:9px;padding:12px"></label><div class="notice">Быстрый выкуп даст примерно 82–91% от указанной цены, зато деньги поступят сразу.</div><div class="modal-actions"><button class="secondary" onclick="quickSell(${id})">Быстрый выкуп</button><button onclick="listSell(${id})">Выставить на продажу</button></div>`)}
+function finishSale(c,price){let idx=state.garage.findIndex(x=>x.id===c.id);if(idx<0)return;let basis=c.buyPrice+(c.repair?0:0),gain=price-basis;state.money+=price;state.profit+=gain;state.garage.splice(idx,1);state.stats.sold++;addLog('Продан '+carName(c)+' за '+moneyFmt(price)+' • результат сделки '+(gain>=0?'+':'')+moneyFmt(gain));render();closeModal()}
+function quickSell(id){let c=state.garage.find(x=>x.id===id);if(!c)return;let price=Math.round(c.fair*(rand(82,91)/100)/1000)*1000;if(c.wear>=4)price=Math.round(price*.94/1000)*1000;finishSale(c,price)}
+function listSell(id){let c=state.garage.find(x=>x.id===id);if(!c)return;let price=Math.max(1,Number(el('sellPrice').value));if(!Number.isFinite(price))return;let ratio=price/c.fair;let chance=ratio<=.95?.82:ratio<=1.05?.62:ratio<=1.15?.34:.12;let roll=Math.random();if(roll>chance){addLog('Покупатель не нашёлся по цене '+moneyFmt(price)+' для '+carName(c));render();closeModal();alert('Пока покупателя нет. Попробуй снизить цену или перейти к следующему дню.');return}finishSale(c,price)}
+function nextDay(){let upkeep=state.garage.length*1500;if(state.money<upkeep)return alert('Не хватает денег на хранение. Продай автомобиль или загрузи сохранение.');state.money-=upkeep;state.day++;state.marketMood= Math.max(-4,Math.min(4,state.marketMood+rand(-1,1)));state.garage.forEach(c=>{c.fair=Math.round(c.fair*(1+state.marketMood*.002)/1000)*1000});addLog('Начался день '+state.day+'. Хранение автомобилей: '+moneyFmt(upkeep));generateMarket();render();alert('Начался день '+state.day+'. Списано за хранение: '+moneyFmt(upkeep)+'.')}
+function resetGame(){if(confirm('Начать новую игру? Текущий прогресс будет удалён.')){localStorage.removeItem('perekupSave');state={money:450000,profit:0,day:1,garage:[],deals:[],market:[],marketMood:0,nextId:1,stats:{bought:0,sold:0,repairs:0,diagnostics:0}};generateMarket();showPage('market')}}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+['brandFilter','typeFilter','sortFilter','search'].forEach(id=>el(id).addEventListener('input',renderMarket));
+el('refreshBtn').onclick=()=>{if(!confirm('Обновить объявления? Старые исчезнут.'))return;generateMarket()};
+el('backMarket').onclick=()=>showPage('market');
+load();if(!state.market.length)generateMarket();let brands=[...new Set(models.map(m=>m[0]))].sort();el('brandFilter').innerHTML+='<option>'+''+'</option>';brands.forEach(b=>{let o=document.createElement('option');o.value=b;o.textContent=b;el('brandFilter').append(o)});
+const dayBtn=document.createElement('button');dayBtn.className='secondary';dayBtn.textContent='⏭ Следующий день';dayBtn.onclick=nextDay;document.querySelector('header .stats').append(dayBtn);
+const reset=document.createElement('button');reset.className='secondary';reset.textContent='Сброс';reset.onclick=resetGame;document.querySelector('header .stats').append(reset);
+render();
+</script>
+</body></html>
